@@ -292,7 +292,7 @@ call symput('modeltp_b',modeltype); call symput('low_pct_b',pct); call symput('l
 run;
 
 /*compare and find the optimal tau*/
-%if &low_wc_a.<=low_wc_b. %then %do;
+%if %sysevalf(&low_wc_a.<=&low_wc_b.) %then %do;
 	%let modeltp=&modeltp_a.;
 	%let low_pct=&low_pct_a.;
 	%let low_wc=&low_wc_a.;
